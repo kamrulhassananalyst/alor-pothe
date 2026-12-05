@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+  <meta name="theme-color" content="#eaf6ff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>আলোর পথে</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:light;
+      --bg:#eff8ff;--bg2:#f9fcff;--panel:#fff;--panel2:#f7fbff;--soft:#edf7ff;
+      --sky:#e8f7ff;--sky2:#cfeeff;--accent:#0878ed;--accent2:#075cad;
+      --ink:#0d315f;--text:#193c5e;--muted:#6b84a0;--line:#dcecf8;
+      --gold:#c9a45a;--gold-soft:#f6ead0;--warn:#fff8e8;--danger:#b6444b;
+      --shadow:0 12px 32px rgba(34,92,145,.11);--arabic-size:36px;--bn-size:16px;--nav-h:78px;
+    }
+    [data-theme="dark"]{
+      color-scheme:dark;--bg:#08131d;--bg2:#0c1823;--panel:#111f2b;--panel2:#0e1b26;--soft:#132839;
+      --sky:#142d40;--sky2:#17364c;--accent:#6eb6ff;--accent2:#8ac8ff;
+      --ink:#e6f1fb;--text:#cfdeea;--muted:#89a1b6;--line:#20394c;
+      --gold:#d6b675;--gold-soft:#2a2418;--warn:#2a2518;--shadow:0 14px 34px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg);scroll-behavior:auto}
+    body{
+      margin:0;min-height:100dvh;color:var(--text);font-family:"Noto Sans Bengali",system-ui,sans-serif;
+      background:radial-gradient(circle at 12% -8%,rgba(126,201,255,.22),transparent 34%),
+      radial-gradient(circle at 95% 5%,rgba(215,185,111,.10),transparent 30%),linear-gradient(180deg,var(--bg),var(--bg2));
+      -webkit-tap-highlight-color:transparent;transition:background .2s,color .2s;
+    }
+    button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+    .app-shell{width:100%;min-height:100dvh}.mobile-frame{width:100%;min-height:100dvh;margin:0 auto;position:relative}
+    @media(min-width:760px){.mobile-frame{max-width:720px;box-shadow:0 0 70px rgba(26,78,125,.12);background:color-mix(in srgb,var(--bg2) 90%,transparent)}}
+    .hidden{display:none!important}
+
+    /* LOGIN */
+    .login-screen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px 30px;position:relative;overflow:auto;isolation:isolate;color:#0b2a52;
+      background:radial-gradient(circle at 50% 17%,rgba(255,255,255,.95) 0 12%,rgba(255,255,255,.4) 13%,transparent 35%),linear-gradient(180deg,#f5ead5 0%,#eaf4fb 42%,#f7f1e3 76%,#e9f2f8 100%)}
+    .login-screen:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 85%,rgba(23,81,138,.1),transparent 20%),radial-gradient(circle at 90% 20%,rgba(194,144,63,.12),transparent 18%)}
+    .login-shell{width:min(520px,100%);text-align:center;padding:12px 0}
+    .login-brand{display:flex;flex-direction:column;align-items:center;gap:9px;margin-bottom:19px}
+    .login-logo{width:100px;height:100px;border-radius:26px;background:linear-gradient(160deg,#0b61b4,#032a63);box-shadow:0 20px 42px rgba(5,53,108,.24);display:grid;place-items:center;border:1px solid rgba(255,255,255,.5)}
+    .login-logo svg{width:76px;height:76px}.login-brand h1{font-size:clamp(38px,8vw,56px);line-height:1.08;margin:0;color:#08284d;letter-spacing:-1px}
+    .login-subline{font-size:16px;color:#52647a;font-weight:600}.login-rule{width:170px;height:1px;margin:6px auto;background:linear-gradient(90deg,transparent,#c38a37 20%,#c38a37 80%,transparent)}
+    .login-tag{margin:4px auto 0;font-size:14px;line-height:1.7;color:#5b6f85;max-width:340px}
+    .login-card{background:rgba(255,253,249,.9);border:1px solid rgba(255,255,255,.9);border-radius:25px;box-shadow:0 24px 65px rgba(11,42,82,.12);padding:24px 20px 18px;text-align:left;backdrop-filter:blur(10px)}
+    .login-card h2{text-align:center;margin:0 0 19px;font-size:18px;color:#08284d}
+    .login-field{margin:12px 0}.login-field label{display:block;margin:0 0 6px 3px;font-size:12px;color:#52647a;font-weight:700}
+    .input-wrap{position:relative}.input-wrap input{width:100%;height:54px;border-radius:15px;border:1.5px solid #d4dce5;background:#fff;padding:0 48px 0 15px;font-size:15px;color:#113356;outline:none}
+    .input-wrap input:focus{border-color:#0e67bb;box-shadow:0 0 0 4px rgba(14,103,187,.1)}
+    .toggle-pass{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#68798c;padding:8px}
+    .login-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+    .remember{display:flex;align-items:center;gap:8px;color:#495a70;font-size:13px}.remember input{width:17px;height:17px;accent-color:#0f67bb}
+    .primary-login{width:100%;height:55px;border:0;border-radius:16px;background:linear-gradient(180deg,#0b4f97,#062f67);color:white;font-size:17px;font-weight:700;box-shadow:0 12px 25px rgba(8,48,92,.18)}
+    .login-msg{min-height:21px;text-align:center;margin-top:11px;color:#a52c34;font-size:13px;line-height:1.5}
+    .secure-note{text-align:center;color:#68798c;font-size:12px;margin-top:10px}
+    .login-footer-dua{margin:17px auto 0;text-align:center}.login-footer-dua .ar{font-family:"Scheherazade New","Noto Naskh Arabic",serif;direction:rtl;font-size:31px;color:#08284d;line-height:1.5}
+    .login-footer-dua .bn{color:#5a6b7e;font-size:12px;line-height:1.7}
+
+    /* TOP BAR AND COMMON ELEMENTS */
+    .top{position:sticky;top:0;z-index:30;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 8px 24px rgba(27,74,117,.05)}
+    .top-row{display:flex;align-items:center;gap:9px}.brand{flex:1;min-width:0;text-align:center}.brand h1{font-size:22px;line-height:1.15;margin:0;color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand p{font-size:10px;margin:4px 0 0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .icon-btn{width:43px;height:43px;flex:0 0 43px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(17,71,122,.06);font-size:19px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;padding:14px 14px 8px}.section-head h3{margin:0;font-size:17px;color:var(--ink)}.section-head span{font-size:11px;color:var(--muted)}
+    .search-wrap{padding:8px 12px 2px}.search{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:0 5px 17px rgba(41,88,132,.055);color:var(--muted)}
+    .search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:14px}.search input::placeholder{color:var(--muted)}
+    .tabs{display:flex;gap:7px;overflow:auto;padding:9px 12px 4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+    .chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:999px;font-size:12px}.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+    /* HOME */
+    .premium-intro{margin:11px 12px 9px;padding:17px 16px 16px;border-radius:23px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b6fc9,#0b4f99);color:#fff;box-shadow:0 14px 34px rgba(8,92,170,.2)}
+    .premium-intro:after{content:"";position:absolute;width:145px;height:145px;border-radius:50%;right:-48px;top:-54px;border:23px solid rgba(255,255,255,.08)}
+    .premium-kicker{font-size:10px;opacity:.83;font-weight:700;letter-spacing:.3px}.premium-intro h2{font-size:20px;line-height:1.5;margin:4px 0;color:#fff}.premium-intro p{font-size:11px;line-height:1.75;margin:0;opacity:.9}
+    .sky-card{margin:11px 12px 10px;border-radius:26px;overflow:hidden;position:relative;background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.8),transparent 25%),linear-gradient(145deg,var(--sky),var(--sky2));border:1px solid color-mix(in srgb,var(--line) 72%,#9fd8ff);box-shadow:var(--shadow)}
+    [data-theme="dark"] .sky-card{background:linear-gradient(145deg,#143247,#102534 62%,#142938)}
+    .sky-inner{position:relative;z-index:2;padding:17px 15px 14px}.date-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.dayline{font-size:11px;color:var(--muted);font-weight:600}.date-main{font-size:18px;color:var(--ink);font-weight:700;margin-top:3px;line-height:1.4}.hijri{font-size:11px;color:var(--text);margin-top:4px;font-weight:600}.clock{text-align:right;white-space:nowrap}.clock-time{font-size:24px;font-weight:700;color:var(--ink)}.clock-place{font-size:10px;color:var(--muted);margin-top:2px}
+    .prayer-title{margin:14px 0 7px;font-size:12px;color:var(--ink);font-weight:700;display:flex;justify-content:space-between}.prayer-title span:last-child{color:var(--muted);font-weight:500;font-size:10px}
+    .prayers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.prayer{min-width:0;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.8);border-radius:12px;padding:9px 2px;text-align:center;min-height:61px;display:grid;place-content:center}
+    [data-theme="dark"] .prayer{background:rgba(15,31,43,.78);border-color:#29465b}.prayer b{display:block;font-size:11px;color:#0d315f}.prayer time{display:block;font-size:10px;color:#526d87;margin-top:4px;white-space:nowrap}
+    .prayer.next{background:linear-gradient(145deg,#1686ed,#0866c7);border-color:#1686ed;box-shadow:0 8px 18px rgba(8,120,237,.2)}.prayer.next b,.prayer.next time{color:#fff}
+    .prayer-note{font-size:11px;color:var(--text);line-height:1.7;margin-top:9px;background:rgba(255,255,255,.62);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:12px;padding:8px 10px}
+    [data-theme="dark"] .prayer-note{background:rgba(14,28,39,.72)}
+    .home-feature{margin:10px 12px;border:1px solid #eadfbe;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#fffdf6,#fff8e9);box-shadow:0 9px 25px rgba(99,79,31,.07)}
+    [data-theme="dark"] .home-feature{border-color:#3f3725;background:linear-gradient(145deg,#171e24,#181b1e)}
+    .feature-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 0}.feature-head b{color:var(--ink);font-size:13px}.feature-head span{color:var(--gold);font-size:10px}.feature-body{padding:8px 14px 14px}
+    .feature-ar{font-family:"Scheherazade New","Noto Naskh Arabic",serif;direction:rtl;text-align:center;color:#111;font-size:27px;font-weight:600;line-height:1.9;max-height:104px;overflow:hidden}.feature-title{font-size:12px;font-weight:700;color:var(--ink);margin-top:5px}.feature-meaning{font-family:"Noto Serif Bengali",serif;color:var(--text);font-size:12px;line-height:1.7;margin-top:4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    .continue-card{margin:9px 12px 2px;padding:12px;border-radius:19px;border:1px solid var(--line);background:linear-gradient(145deg,var(--panel),var(--soft));display:flex;gap:10px;align-items:center;box-shadow:0 7px 20px rgba(34,88,136,.07)}
+    .continue-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:var(--gold-soft);color:#9d762e;font-size:20px}.continue-main{min-width:0;flex:1}.continue-main b{display:block;color:var(--ink);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.continue-main span{display:block;color:var(--muted);font-size:10px;margin-top:3px}.continue-go{border:0;border-radius:12px;background:var(--accent);color:#fff;padding:9px 10px;font-size:10px;font-weight:700}
+    .home-cats .grid{grid-template-columns:repeat(4,minmax(0,1fr));padding:0 12px 5px;gap:7px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 12px calc(var(--nav-h) + 28px)}
+    .cat{min-width:0;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--panel2));border-radius:18px;padding:11px 9px;text-align:left;min-height:112px;box-shadow:0 5px 17px rgba(42,92,136,.055);color:var(--text);position:relative}
+    .cat-icon{width:39px;height:39px;margin:0 0 8px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:linear-gradient(145deg,#e8f5ff,#d7edff);color:#086ac9;border:1px solid #cce6f8}
+    [data-theme="dark"] .cat-icon{background:#173449;border-color:#294a61;color:#8ac8ff}.cat b{display:block;color:var(--ink);font-size:12px;line-height:1.5}.cat small{display:block;color:var(--muted);font-size:9px;line-height:1.45;margin-top:4px}
+    .cat-code{display:inline-block;color:var(--muted);font-size:8px;margin-top:4px}.status-tag{display:inline-block;margin-left:4px;border-radius:999px;background:var(--warn);color:#98722e;padding:2px 6px;font-size:8px}
+    .home-cats .cat{text-align:center;min-height:97px;padding:10px 5px}.home-cats .cat-icon{margin:0 auto 7px}.home-cats .cat b{font-size:10px;line-height:1.4}.home-cats .cat small{display:none}.home-cats .cat-code{display:none}
+    @media(max-width:390px){.home-cats .grid{gap:5px}.home-cats .cat{min-height:91px}.home-cats .cat-icon{width:35px;height:35px}}
+    .all-cats-btn{margin:5px 12px 12px;width:calc(100% - 24px);border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--accent2);padding:11px;font-weight:700;font-size:12px}
+
+    /* LISTS AND DETAILS */
+    .categories-page .grid{padding-bottom:calc(var(--nav-h) + 28px)}.item-list{padding:0 10px calc(var(--nav-h) + 28px)}
+    .item{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:12px;margin:8px 0;text-align:left;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(39,86,130,.045);color:var(--text)}
+    .badge{flex:0 0 auto;width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:700;font-size:11px}.item-main{min-width:0;flex:1}.item-title{display:block;color:var(--ink);font-size:13px;font-weight:700;line-height:1.5}.item-sub{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item.last-opened{border-color:color-mix(in srgb,var(--accent) 65%,var(--line));box-shadow:0 7px 20px rgba(8,120,237,.13)}.item.last-opened .badge{background:var(--accent);color:#fff}
+    .detail{padding:10px 10px calc(var(--nav-h) + 35px)}.detail-title{font-size:21px;line-height:1.55;margin:5px 4px 10px;color:var(--ink)}.meta-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 4px 10px}.meta{background:var(--soft);color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 9px;font-size:10px}.bookmark-action{margin-left:auto;border:1px solid #bfdcf4;background:linear-gradient(145deg,#eef8ff,#fff);color:#075cad;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700}.bookmark-action.saved{background:linear-gradient(145deg,#0b7ee7,#075cab);color:#fff;border-color:transparent}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:15px;margin:9px 0;box-shadow:0 5px 17px rgba(36,84,126,.05)}.label{font-size:12px;font-weight:700;color:var(--accent2);margin-bottom:8px;display:flex;align-items:center;gap:7px}.label:before{content:"";width:4px;height:16px;border-radius:99px;background:var(--accent)}
+    .arabic{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-size:var(--arabic-size);font-weight:600;line-height:2.05;text-align:center;direction:rtl;unicode-bidi:plaintext;color:#111;letter-spacing:0;word-spacing:.06em;padding:7px 3px 3px}
+    [data-theme="dark"] .arabic,[data-theme="dark"] .name-ar{color:#f3f5f7}.bn{font-size:var(--bn-size);line-height:1.9;color:var(--text)}.pronunciation-text{font-family:"Noto Sans Bengali",sans-serif;font-weight:500;line-height:2}.meaning-text{font-family:"Noto Serif Bengali",serif;font-weight:500;line-height:2}.note{font-size:13px;line-height:1.8;color:var(--text)}.warning{background:var(--warn)}
+    .detail .card:has(.arabic){background:linear-gradient(180deg,#fffdf6,#fff9eb);border-color:#eadfbe;box-shadow:0 12px 30px rgba(111,86,34,.07)}[data-theme="dark"] .detail .card:has(.arabic){background:#111c25;border-color:#3a3325}
+    .ref a{color:var(--accent);text-decoration:none;word-break:break-word}.empty{padding:35px 20px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}.spinner{padding:65px 20px;text-align:center;color:var(--muted);font-size:13px}.spinner-dot{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+
+    /* NAMES 99 */
+    .name-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:5px 10px calc(var(--nav-h) + 28px)}.name-card{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:12px 9px;text-align:center;color:var(--text)}.name-ar{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-size:30px;font-weight:600;direction:rtl;line-height:1.75;color:#111}.name-no{font-size:10px;color:var(--accent)}.name-bn{font-weight:700;font-size:12px;color:var(--ink)}.name-meaning{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+    /* BOOKMARKS */
+    .fav-wrap{padding:6px 10px calc(var(--nav-h) + 30px)}.fav-summary{margin:6px 2px 10px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#0b75d2,#07559f);color:#fff;box-shadow:0 12px 28px rgba(8,100,185,.18)}.fav-summary b{font-size:16px}.fav-summary span{display:block;font-size:10px;opacity:.88;margin-top:3px}.fav-search{margin:0 2px 10px}.fav-groups{display:grid;gap:9px}.fav-group{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden;box-shadow:0 7px 20px rgba(34,80,122,.055)}
+    .fav-group-head{width:100%;border:0;background:linear-gradient(145deg,var(--panel),var(--soft));padding:12px;display:flex;align-items:center;gap:10px;text-align:left;color:var(--text)}.fav-group-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#e7f4ff;color:#0870d2;border:1px solid #cee7f9;font-size:19px;flex:0 0 auto}[data-theme="dark"] .fav-group-icon{background:#173449;border-color:#294a61}.fav-group-title{min-width:0;flex:1}.fav-group-title b{display:block;color:var(--ink);font-size:13px;line-height:1.45}.fav-group-title small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.fav-count{min-width:31px;height:27px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font-size:10px;color:var(--accent2);font-weight:700}.fav-chevron{font-size:14px;color:var(--muted);transition:transform .2s}.fav-group.open .fav-chevron{transform:rotate(180deg)}.fav-group-body{display:none;padding:0 8px 8px}.fav-group.open .fav-group-body{display:block}
+    .fav-item{width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:15px;padding:11px;text-align:left;margin-top:8px;color:var(--text)}.fav-item-top{display:flex;align-items:flex-start;gap:8px}.fav-item-title{flex:1;font-size:12px;line-height:1.55;font-weight:700;color:var(--ink)}.fav-mark{color:var(--accent);font-size:17px}.fav-arabic{font-family:"Scheherazade New","Noto Naskh Arabic",serif;direction:rtl;text-align:center;font-size:25px;font-weight:600;line-height:1.8;color:#111;margin:7px 0 2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}[data-theme="dark"] .fav-arabic{color:#f3f5f7}.fav-pron{font-family:"Noto Sans Bengali",sans-serif;font-size:10px;line-height:1.65;color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.fav-meta{font-size:9px;color:var(--muted);margin-top:6px}.fav-empty{margin:22px 2px;padding:30px 16px;text-align:center;border:1px dashed var(--line);border-radius:20px;color:var(--muted);font-size:12px;line-height:1.8}
+
+    /* SEARCH / SETTINGS / NAV */
+    .latest-section{margin:12px 10px 18px;padding:13px;border:1px solid var(--line);border-radius:19px;background:var(--panel);box-shadow:var(--shadow)}
+    .latest-list{display:grid;gap:7px;margin-top:9px}
+    .latest-item{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);text-align:left}
+    .latest-no{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:9px;background:var(--soft);color:var(--accent);font-size:10px;font-weight:700}
+    .latest-main{min-width:0;flex:1}.latest-title{display:block;color:var(--ink);font-size:11px;font-weight:700;line-height:1.55}.latest-sub{display:block;color:var(--muted);font-size:9px;margin-top:3px;line-height:1.5}.latest-arrow{color:var(--muted);font-size:17px}
+    .search-page{padding:6px 0 calc(var(--nav-h) + 25px)}.search-hint{margin:14px 12px;padding:20px 15px;border:1px solid var(--line);border-radius:20px;background:var(--panel);text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+    .settings{padding:12px 10px calc(var(--nav-h) + 28px)}.setting-row{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.setting-row span{font-size:12px;color:var(--ink)}.setting-row b{font-size:10px;color:var(--accent2);text-align:right}.range{width:145px;accent-color:var(--accent)}.setting-stack{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;margin:8px 0}.setting-stack h4{margin:0 0 9px;font-size:13px;color:var(--ink)}.theme-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.theme-pills button{border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:9px 5px;font-size:11px}.theme-pills button.active{border-color:var(--accent);color:var(--accent);font-weight:700;background:var(--soft)}.logout-btn{border:1px solid #e6a6a9;background:transparent;color:#d54a50;border-radius:12px;padding:9px 14px;font-weight:700;font-size:11px}
+    .bottom{position:fixed;z-index:40;bottom:0;left:50%;transform:translateX(-50%);width:min(720px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--panel) 94%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(18px);padding:7px 7px max(8px,env(safe-area-inset-bottom));box-shadow:0 -12px 28px rgba(24,64,101,.07)}
+    .navbtn{border:0;background:transparent;color:var(--muted);padding:6px 1px;border-radius:13px;font-size:9px}.navbtn .ico{display:block;font-size:19px;line-height:1;margin-bottom:4px}.navbtn.active{color:var(--accent);font-weight:700;background:var(--soft)}
+    @media(min-width:560px){.prayer b{font-size:12px}.prayer time{font-size:11px}.grid{gap:10px}.cat{min-height:118px}}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="mobile-frame" id="root">
+    <section class="login-screen" id="loginScreen">
+      <div class="login-shell">
+        <div class="login-brand">
+          <div class="login-logo" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <path d="M50 10c18 13 29 27 29 43v23H21V53c0-16 11-30 29-43Z" fill="#f6d98d"/>
+              <path d="M50 20c11 10 18 20 18 32v14H32V52c0-12 7-22 18-32Z" fill="#0a4d95"/>
+              <path d="m50 35 6 7v24H44V42l6-7Z" fill="#f6d98d"/>
+              <path d="M17 73c12-4 23-2 33 4 10-6 21-8 33-4v8c-13-3-24-1-33 5-9-6-20-8-33-5v-8Z" fill="#f6d98d"/>
+              <path d="M61 18a10 10 0 1 1-7-13 11 11 0 0 0 7 13Z" fill="#f6d98d"/>
+            </svg>
+          </div>
+          <h1>আলোর পথে</h1>
+          <div class="login-subline">দোয়া • আমল • কুরআন • হাদিস</div>
+          <div class="login-rule"></div>
+          <p class="login-tag">আল্লাহর স্মরণে, জীবনের প্রতিটি পদক্ষেপে</p>
+        </div>
+        <div class="login-card">
+          <h2>আপনার অ্যাকাউন্টে লগইন করুন</h2>
+          <form id="loginForm" autocomplete="on">
+            <div class="login-field">
+              <label for="loginId">Login ID</label>
+              <div class="input-wrap"><input id="loginId" name="username" placeholder="আপনার ID লিখুন" autocomplete="username" required></div>
+            </div>
+            <div class="login-field">
+              <label for="loginPass">Password</label>
+              <div class="input-wrap">
+                <input id="loginPass" name="password" type="password" placeholder="আপনার Password লিখুন" autocomplete="current-password" required>
+                <button class="toggle-pass" id="togglePassBtn" type="button" aria-label="পাসওয়ার্ড দেখান">◉</button>
+              </div>
+            </div>
+            <div class="login-row"><label class="remember"><input id="rememberMe" type="checkbox" checked><span>ID মনে রাখুন • Password browser-এ Save করুন</span></label></div>
+            <button class="primary-login" id="loginBtn" type="submit">লগইন করুন</button>
+            <div class="login-msg" id="loginMsg" role="status" aria-live="polite"></div>
+            <div class="secure-note">নিরাপদ লগইন • ID এই ডিভাইসে মনে থাকবে • Password browser password manager-এ Save করুন</div>
+          </form>
+        </div>
+        <div class="login-footer-dua"><div class="login-rule"></div><div class="ar">رَبِّ زِدْنِي عِلْمًا</div><div class="bn">“হে আমার রব, আমার জ্ঞান বৃদ্ধি করুন” — সূরা ত্ব-হা ২০:১১৪</div></div>
+      </div>
+    </section>
+
+    <section id="mainApp" class="hidden">
+      <header class="top">
+        <div class="top-row">
+          <button class="icon-btn" id="backBtn" aria-label="পেছনে যান">←</button>
+          <div class="brand"><h1 id="pageTitle">আলোর পথে</h1><p id="pageSub">দোয়া • আমল • কুরআন • হাদিস</p></div>
+          <button class="icon-btn" id="themeQuick" aria-label="থিম পরিবর্তন">☾</button>
+        </div>
+      </header>
+      <main id="app"><div class="spinner"><div class="spinner-dot"></div>লোড হচ্ছে…</div></main>
+      <nav class="bottom" aria-label="প্রধান নেভিগেশন">
+        <button class="navbtn active" data-nav="home"><span class="ico">⌂</span>হোম</button>
+        <button class="navbtn" data-nav="categories"><span class="ico">▦</span>ক্যাটাগরি</button>
+        <button class="navbtn" data-nav="search"><span class="ico">⌕</span>খুঁজুন</button>
+        <button class="navbtn" data-nav="bookmarks"><span class="ico">♡</span>বুকমার্ক</button>
+        <button class="navbtn" data-nav="settings"><span class="ico">⚙</span>সেটিংস</button>
+      </nav>
+    </section>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+const NAMES_CATEGORY_ID = 18;
+/* ------------------------- OFFLINE PWA + APPS SCRIPT BRIDGE ------------------------- */
+// After deploying the Google Apps Script web app, paste its /exec URL here.
+const GAS_WEBAPP_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
+const GAS_ALLOWED_METHODS = new Set(['login','logout','getInitialPayload','getPrayerInfo','refreshAppData']);
+let gasFrame_ = null;
+let gasBridgeOrigin_ = '';
+let gasBridgeReady_ = false;
+let gasRequestSequence_ = 0;
+const gasQueue_ = [];
+const gasPending_ = new Map();
+
+function validGasFrameOrigin_(origin) {
+  return origin === 'https://script.google.com' ||
+         origin === 'https://script.googleusercontent.com' ||
+         origin.endsWith('.googleusercontent.com');
+}
+function ensureGasFrame_() {
+  if (gasFrame_) return true;
+  if (!navigator.onLine) return false;
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/.test(GAS_WEBAPP_URL)) {
+    throw new Error('GAS_WEBAPP_URL_NOT_CONFIGURED');
+  }
+  gasFrame_ = document.createElement('iframe');
+  gasFrame_.title = 'Alor Pothe secure data connection';
+  gasFrame_.ariaHidden = 'true';
+  gasFrame_.tabIndex = -1;
+  gasFrame_.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:-10px;bottom:-10px';
+  gasFrame_.src = GAS_WEBAPP_URL;
+  document.body.appendChild(gasFrame_);
+  return true;
+}
+function sendGasRequest_(request) {
+  if (!gasBridgeReady_ || !gasBridgeOrigin_ || !gasFrame_) {
+    gasQueue_.push(request);
+    return;
+  }
+  gasFrame_.contentWindow.postMessage({
+    type: 'alor-request', id: request.id, method: request.method, args: request.args
+  }, gasBridgeOrigin_);
+}
+window.addEventListener('message', event => {
+  if (!gasFrame_ || event.source !== gasFrame_.contentWindow || !validGasFrameOrigin_(event.origin)) return;
+  const data = event.data || {};
+  if (data.type === 'alor-bridge-ready') {
+    gasBridgeOrigin_ = event.origin;
+    gasBridgeReady_ = true;
+    while (gasQueue_.length) sendGasRequest_(gasQueue_.shift());
+    return;
+  }
+  if (data.type !== 'alor-response' || !data.id) return;
+  const pending = gasPending_.get(data.id);
+  if (!pending) return;
+  clearTimeout(pending.timer);
+  gasPending_.delete(data.id);
+  if (data.ok) pending.success(data.result);
+  else pending.failure(new Error(data.error || 'Apps Script request failed'));
+});
+function gasCall(method, args, onSuccess, onFailure) {
+  const success = typeof onSuccess === 'function' ? onSuccess : function(){};
+  const failure = typeof onFailure === 'function' ? onFailure : function(){};
+  if (!GAS_ALLOWED_METHODS.has(method)) { failure(new Error('API_METHOD_NOT_ALLOWED')); return; }
+  if (!navigator.onLine) { failure(new Error('OFFLINE')); return; }
+  try { ensureGasFrame_(); }
+  catch (error) { failure(error); return; }
+  const id = 'ap-' + (++gasRequestSequence_) + '-' + Date.now();
+  const request = { id, method, args: Array.isArray(args) ? args : [], success, failure };
+  request.timer = setTimeout(() => {
+    if (!gasPending_.has(id)) return;
+    gasPending_.delete(id);
+    const at = gasQueue_.findIndex(item => item.id === id);
+    if (at >= 0) gasQueue_.splice(at, 1);
+    failure(new Error('NETWORK_TIMEOUT'));
+  }, 20000);
+  gasPending_.set(id, request);
+  sendGasRequest_(request);
+}
+function registerAlorServiceWorker_() {
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(error => {
+    console.warn('Offline app shell could not be installed:', error);
+  });
+}
+
+const BOOKMARK_REDIRECTS = Object.freeze({
+  'AP-C19-002': 'AP2026_Q_FATIHA_FULL',
+  'AP-C19-005': 'AP2026_Q3_26_27',
+  'AP-C19-006': 'AP2026_Q3_26_27',
+  'AP-C19-034': 'AP-C05-002',
+  'AP-C19-035': 'AP-C05-003',
+  'AP-C19-036': 'AP-C05-004',
+  'AP2026_Q2_102': 'AP-C19-040',
+  'AP2026_ISM_AZAM_3475': 'AP2026_ISM_AZAM_COMBINED',
+  'AP2026_ISM_AZAM_1300': 'AP2026_ISM_AZAM_COMBINED',
+  'AP2026_NASAI_1301': 'AP2026_ISM_AZAM_COMBINED',
+  'AP-C19-061': 'AP2026_ISM_AZAM_COMBINED',
+  'AP-C19-062': 'AP2026_ISM_AZAM_COMBINED'
+});
+const $ = selector => document.querySelector(selector);
+const appRoot = () => $('#app');
+
+function loadBookmarks_() {
+  const saved = readJson_('alor_bookmarks', []);
+  const ids = Array.isArray(saved) ? saved : [];
+  const migrated = Array.from(new Set(ids.map(id => BOOKMARK_REDIRECTS[String(id)] || String(id))));
+  safeStore_('alor_bookmarks', JSON.stringify(migrated));
+  return new Set(migrated);
+}
+
+const state = {
+  token: '', data: null, prayer: null, offline: false,
+  view: 'home', selectedCategory: null, selectedItem: null,
+  search: '', filter: 'all', bookmarkSearch: '',
+  history: [], favOpenGroup: '',
+  bookmarks: loadBookmarks_(),
+  clockTimer: null, dayWatcher: null, lastDhakaDate: ''
+};
+
+function readJson_(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (e) { return fallback; }
+}
+function safeStore_(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) {}
+}
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+  }[ch]));
+}
+function nl(value) { return esc(value).replace(/\r?\n/g, '<br>'); }
+function toBnDigits(value) { return String(value == null ? '' : value).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]); }
+function norm(value) { return String(value == null ? '' : value).toLocaleLowerCase('bn').trim(); }
+
+/* ------------------------- AUTHENTICATION ------------------------- */
+function showMain() {
+  $('#loginScreen').classList.add('hidden');
+  $('#mainApp').classList.remove('hidden');
+}
+function showLogin(message) {
+  $('#mainApp').classList.add('hidden');
+  $('#loginScreen').classList.remove('hidden');
+  $('#loginMsg').textContent = message || '';
+  if (state.clockTimer) { clearInterval(state.clockTimer); state.clockTimer = null; }
+  if (state.dayWatcher) { clearInterval(state.dayWatcher); state.dayWatcher = null; }
+  state.token = '';
+  state.data = null;
+  state.prayer = null;
+  state.offline = false;
+}
+function loadRememberedId() {
+  const saved = readJson_('alor_login_saved', null);
+  if (saved && saved.remember && saved.id) {
+    $('#loginId').value = String(saved.id);
+    $('#rememberMe').checked = true;
+  } else {
+    $('#rememberMe').checked = false;
+  }
+}
+function authError(error) {
+  const message = String(error && error.message ? error.message : error || '');
+  if (message.includes('AUTH_REQUIRED')) {
+    showLogin('Session শেষ হয়েছে। আবার লগইন করুন।');
+    return true;
+  }
+  return false;
+}
+
+$('#loginForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const button = $('#loginBtn');
+  const message = $('#loginMsg');
+  const userId = $('#loginId').value.trim();
+  const password = $('#loginPass').value;
+  const rememberId = $('#rememberMe').checked;
+
+  if (!userId || !password) {
+    message.textContent = 'ID এবং Password দুটিই লিখুন।';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'যাচাই হচ্ছে…';
+  message.textContent = '';
+
+  gasCall('login', [userId, password], result => {
+    button.disabled = false;
+    button.textContent = 'লগইন করুন';
+    if (!result || !result.ok) {
+      message.textContent = result && result.message ? result.message : 'লগইন করা যায়নি।';
+      return;
+    }
+    if (rememberId) safeStore_('alor_login_saved', JSON.stringify({ id: userId, remember: true }));
+    else localStorage.removeItem('alor_login_saved');
+    // Password is deliberately not saved by this app; Chrome/Edge password manager can save it.
+    safeStore_('alor_offline_access_v34', JSON.stringify({ granted: true }));
+    state.token = result.token;
+    state.offline = false;
+    loadInitial();
+  }, error => {
+    button.disabled = false;
+    button.textContent = 'লগইন করুন';
+    const msg = String(error && error.message ? error.message : error || '');
+    message.textContent = msg.includes('LOGIN_NOT_CONFIGURED')
+      ? 'Apps Script-এর Script Properties-এ APP_LOGIN_ID এবং APP_LOGIN_PASS সেট করুন।'
+      : msg.includes('GAS_WEBAPP_URL_NOT_CONFIGURED')
+        ? 'Index.html-এ GAS_WEBAPP_URL বসান।'
+        : 'Login service error: ' + msg;
+  });
+});
+
+$('#togglePassBtn').addEventListener('click', () => {
+  const input = $('#loginPass');
+  input.type = input.type === 'password' ? 'text' : 'password';
+  $('#togglePassBtn').setAttribute('aria-label', input.type === 'password' ? 'পাসওয়ার্ড দেখান' : 'পাসওয়ার্ড লুকান');
+});
+
+function getCachedData_() {
+  const current = readJson_('alor_data_v34', null);
+  const previous = readJson_('alor_data_v33', null);
+  const legacy = readJson_('alor_data_v32', null);
+  const candidates = [current, previous, legacy];
+  return candidates.find(value => value && Array.isArray(value.categories) && Array.isArray(value.content)) || null;
+}
+function getCachedPrayer_() {
+  return readJson_('alor_prayer_v34', null) || readJson_('alor_prayer_v33', null) || readJson_('alor_prayer_v32', null);
+}
+function cachePayload_(payload) {
+  if (!payload || !payload.data) return;
+  safeStore_('alor_data_v34', JSON.stringify(payload.data));
+  safeStore_('alor_prayer_v34', JSON.stringify(payload.prayer || null));
+  safeStore_('alor_offline_access_v34', JSON.stringify({ granted: true }));
+}
+function loadInitial() {
+  showMain();
+  state.view = 'home';
+  state.history = [];
+
+  const cached = getCachedData_();
+  const cachedPrayer = getCachedPrayer_();
+  if (cached) {
+    state.data = cached;
+    state.prayer = prayerCacheIsToday(cachedPrayer) ? cachedPrayer : null;
+    renderHome();
+  } else {
+    appRoot().innerHTML = '<div class="spinner"><div class="spinner-dot"></div>প্রথমবার ডাটাবেস থেকে তথ্য আনা হচ্ছে…</div>';
+  }
+
+  // When the connection is down, the already-cached content remains readable.
+  if (!navigator.onLine) {
+    state.offline = true;
+    if (!state.data) appRoot().innerHTML = '<div class="empty">ইন্টারনেট সংযোগ নেই এবং এই ডিভাইসে আগে থেকে পড়ার ডাটা পাওয়া যায়নি। ইন্টারনেট চালু করে একবার লগইন করুন।</div>';
+    return;
+  }
+  state.offline = false;
+
+  gasCall('getInitialPayload', [state.token], payload => {
+    if (!payload || !payload.data) {
+      if (!state.data) appRoot().innerHTML = '<div class="empty">সার্ভার থেকে সঠিক ডাটা পাওয়া যায়নি।</div>';
+      return;
+    }
+    state.data = payload.data;
+    state.prayer = payload.prayer || null;
+    cachePayload_(payload);
+    renderCurrent();
+    startDayWatcher();
+  }, error => {
+    if (authError(error)) return;
+    if (state.data) state.offline = true;
+    else appRoot().innerHTML = '<div class="empty">ডাটা লোড করা যায়নি।<br>' + esc(error && error.message ? error.message : error) + '</div>';
+  });
+}
+
+function syncOnlineData_() {
+  if (!state.token || !navigator.onLine) return;
+  gasCall('getInitialPayload', [state.token], payload => {
+    if (!payload || !payload.data) return;
+    state.data = payload.data;
+    state.prayer = payload.prayer || null;
+    cachePayload_(payload);
+    state.offline = false;
+    renderCurrent();
+  }, error => { authError(error); });
+}
+
+/* ------------------------- NAVIGATION ------------------------- */
+function setTitle(title, subtitle) {
+  $('#pageTitle').textContent = title || 'আলোর পথে';
+  $('#pageSub').textContent = subtitle || ' ';
+}
+function setActiveNav(name) {
+  document.querySelectorAll('.navbtn').forEach(button => button.classList.toggle('active', button.dataset.nav === name));
+}
+function scrollY_() { return Math.max(0, window.scrollY || document.documentElement.scrollTop || 0); }
+function pushView() {
+  state.history.push({
+    view: state.view,
+    cat: state.selectedCategory,
+    item: state.selectedItem,
+    search: state.search,
+    filter: state.filter,
+    bookmarkSearch: state.bookmarkSearch,
+    scrollY: scrollY_()
+  });
+}
+function goBack() {
+  const previous = state.history.pop();
+  if (!previous) {
+    if (state.view === 'bookmarks') state.favOpenGroup = '';
+    renderHome();
+    return;
+  }
+  if (state.view === 'bookmarks' && previous.view !== 'bookmarks') state.favOpenGroup = '';
+  state.view = previous.view;
+  state.selectedCategory = previous.cat;
+  state.selectedItem = previous.item;
+  state.search = previous.search || '';
+  state.filter = previous.filter || 'all';
+  state.bookmarkSearch = previous.bookmarkSearch || '';
+  renderCurrent();
+  requestAnimationFrame(() => setTimeout(() => window.scrollTo({ top: previous.scrollY || 0, behavior: 'auto' }), 30));
+}
+function renderCurrent() {
+  if (!state.data) return;
+  switch (state.view) {
+    case 'home': return renderHome();
+    case 'categories': return renderCategories();
+    case 'category': return renderCategory(state.selectedCategory, false);
+    case 'detail': return renderDetail(state.selectedItem);
+    case 'search': return renderSearchPage();
+    case 'bookmarks': return renderBookmarks();
+    case 'settings': return renderSettings();
+    case 'names99': return render99Names();
+    default: return renderHome();
+  }
+}
+
+/* ------------------------- DATE AND PRAYER TIME ------------------------- */
+function dhakaParts() {
+  const now = new Date();
+  const time = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true }).format(now);
+  const date = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', day: '2-digit', month: 'long', year: 'numeric' }).format(now);
+  const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', weekday: 'long' }).format(now);
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
+  const hm = {};
+  parts.forEach(part => { hm[part.type] = part.value; });
+  return { time, date, weekday, minutes: (Number(hm.hour) % 24) * 60 + Number(hm.minute) };
+}
+function dhakaDateKey() {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(new Date());
+  const out = {};
+  parts.forEach(part => { out[part.type] = part.value; });
+  return out.day + '-' + out.month + '-' + out.year;
+}
+function prayerCacheIsToday(prayer) {
+  return !!(prayer && prayer.ok && prayer.gregorian && prayer.gregorian.date === dhakaDateKey());
+}
+function nextPrayerKey() {
+  if (!state.prayer || !state.prayer.ok || !Array.isArray(state.prayer.prayers)) return '';
+  const currentMinutes = dhakaParts().minutes;
+  for (const prayer of state.prayer.prayers) {
+    const match = String(prayer.time24 || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!match) continue;
+    if (currentMinutes < Number(match[1]) * 60 + Number(match[2])) return prayer.key;
+  }
+  return 'Fajr';
+}
+function hijriMonthBn(monthNo, monthEn) {
+  const byNo = { 1:'মুহাররম',2:'সফর',3:'রবিউল আউয়াল',4:'রবিউস সানি',5:'জমাদিউল আউয়াল',6:'জমাদিউস সানি',7:'রজব',8:'শাবান',9:'রমজান',10:'শাওয়াল',11:'জিলকদ',12:'জিলহজ' };
+  if (byNo[Number(monthNo)]) return byNo[Number(monthNo)];
+  const key = norm(monthEn).replace(/[ʿ‘’'`-]/g, '').replace(/\s+/g, ' ');
+  const byEn = { muharram:'মুহাররম',safar:'সফর','rabi al awwal':'রবিউল আউয়াল','rabi i':'রবিউল আউয়াল','rabi al thani':'রবিউস সানি','rabi ii':'রবিউস সানি','jumada al awwal':'জমাদিউল আউয়াল','jumada i':'জমাদিউল আউয়াল','jumada al thani':'জমাদিউস সানি','jumada ii':'জমাদিউস সানি',rajab:'রজব',shaban:'শাবান',ramadan:'রমজান',shawwal:'শাওয়াল','dhul qadah':'জিলকদ','dhu al qadah':'জিলকদ','dhul hijjah':'জিলহজ','dhu al hijjah':'জিলহজ' };
+  return byEn[key] || 'হিজরি মাস';
+}
+function prayerCard() {
+  const now = dhakaParts();
+  const prayer = state.prayer;
+  if (!prayer || !prayer.ok) {
+    return '<section class="sky-card"><div class="sky-inner"><div class="date-main">' + esc(now.date) + '</div><div class="clock-time" id="liveClock">' + esc(now.time) + '</div><div class="clock-place">' + esc(prayer && prayer.location ? prayer.location : 'Dhaka, Bangladesh') + '</div><div class="prayer-note">' + esc(prayer && prayer.message ? prayer.message : 'নামাজের ওয়াক্ত জানতে স্থানীয় মসজিদের সময়সূচি অনুসরণ করুন।') + '</div></div></section>';
+  }
+  const hijri = toBnDigits(prayer.hijri.day) + ' ' + hijriMonthBn(prayer.hijri.month_no, prayer.hijri.month) + ' ' + toBnDigits(prayer.hijri.year) + ' হিজরি';
+  const next = nextPrayerKey();
+  return '<section class="sky-card"><div class="sky-inner">' +
+    '<div class="date-top"><div><div class="dayline">' + esc(now.weekday || prayer.gregorian.weekday || '') + '</div><div class="date-main">' + esc(now.date) + '</div><div class="hijri">' + esc(hijri) + '</div></div>' +
+    '<div class="clock"><div class="clock-time" id="liveClock">' + esc(now.time) + '</div><div class="clock-place">' + esc(prayer.location || 'Dhaka') + '</div></div></div>' +
+    '<div class="prayer-title"><span>আজকের ৫ ওয়াক্ত</span><span>ওয়াক্তের শুরু</span></div><div class="prayers">' +
+    prayer.prayers.map(p => '<div class="prayer ' + (p.key === next ? 'next' : '') + '"><b>' + esc(p.bn) + '</b><time>' + esc(p.time12) + '</time></div>').join('') +
+    '</div><div class="prayer-note">' + esc(prayer.note || 'জামাআতের সময় জানতে স্থানীয় মসজিদের সময়সূচি অনুসরণ করুন।') + '</div></div></section>';
+}
+function startClock() {
+  if (state.clockTimer) clearInterval(state.clockTimer);
+  state.clockTimer = setInterval(() => {
+    const clock = $('#liveClock');
+    if (clock) clock.textContent = dhakaParts().time;
+  }, 1000);
+}
+function refreshPrayerForNewDay() {
+  if (!state.token) return;
+  gasCall('getPrayerInfo', [state.token], prayer => {
+    state.prayer = prayer || null;
+    safeStore_('alor_prayer_v34', JSON.stringify(prayer || null));
+    if (state.view === 'home') renderHome();
+  }, error => { authError(error); });
+}
+function startDayWatcher() {
+  state.lastDhakaDate = dhakaDateKey();
+  if (state.dayWatcher) clearInterval(state.dayWatcher);
+  state.dayWatcher = setInterval(() => {
+    const today = dhakaDateKey();
+    if (today !== state.lastDhakaDate) {
+      state.lastDhakaDate = today;
+      refreshPrayerForNewDay();
+    }
+  }, 60000);
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state.token && state.data) {
+    const today = dhakaDateKey();
+    if (today !== state.lastDhakaDate || !prayerCacheIsToday(state.prayer)) {
+      state.lastDhakaDate = today;
+      refreshPrayerForNewDay();
+    }
+  }
+});
+
+/* ------------------------- CONTENT AND CATEGORIES ------------------------- */
+function categoryIcon(category) {
+  const name = norm(category && category.category_name);
+  if (name.includes('কুরআন') || name.includes('quran')) return '▤';
+  if (name.includes('হাদিস') || name.includes('hadith')) return '❞';
+  if (name.includes('নামাজ') || name.includes('সালাত')) return '⌂';
+  if (name.includes('রিজিক') || name.includes('বরকত')) return '✦';
+  if (name.includes('রোগ') || name.includes('স্বাস্থ্য')) return '♡';
+  if (name.includes('পরিবার') || name.includes('সম্পর্ক')) return '◉';
+  if (name.includes('সুরক্ষা') || name.includes('হিফাজত')) return '◈';
+  if (name.includes('৯৯') || name.includes('99')) return '99';
+  if (name.includes('রমজান') || name.includes('রোজা')) return '☾';
+  if (name.includes('advance')) return '◇';
+  return '✧';
+}
+function catCard(category) {
+  const proposed = norm(category.status) === 'proposed';
+  const code = category.category_code ? 'ক্যাটাগরি ' + category.category_code : '';
+  const sub = String(category.subcategory_list || '').split('•')[0].trim();
+  return '<button class="cat" data-cat-id="' + esc(category.category_id) + '">' +
+    '<span class="cat-icon">' + esc(categoryIcon(category)) + '</span><b>' + esc(category.category_name) +
+    (proposed ? '<span class="status-tag">প্রস্তাবিত</span>' : '') + '</b>' +
+    '<small>' + esc(sub) + '</small><span class="cat-code">' + esc(code) + '</span></button>';
+}
+function dailyQuranItem() {
+  const pool = (state.data.content || []).filter(item => norm(item.classification).includes('quran') && item.arabic);
+  if (!pool.length) return null;
+  const key = dhakaDateKey();
+  let hash = 0;
+  for (const ch of key) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return pool[hash % pool.length];
+}
+function lastReadItem() {
+  const id = localStorage.getItem('alor_last_read') || '';
+  return state.data.content.find(item => String(item.id) === id) || null;
+}
+function latestContentMarkup() {
+  const records = (state.data.content || []).slice(-12).reverse();
+  if (!records.length) return '';
+  return '<section class="latest-section"><div class="section-head"><h3>সর্বশেষ সংযোজন</h3><span>' +
+    toBnDigits(records.length) + 'টি</span></div><div class="latest-list">' +
+    records.map((item, index) => '<button class="latest-item" data-open-id="' + esc(item.id) + '">' +
+      '<span class="latest-no">' + toBnDigits(index + 1) + '</span>' +
+      '<span class="latest-main"><span class="latest-title">' + esc(item.title || 'শিরোনাম নেই') + '</span>' +
+      '<span class="latest-sub">' + esc(item.primary_subcategory || item.classification || item.main_category || '') +
+      (item.reference ? ' • ' + esc(item.reference) : '') + '</span></span><span class="latest-arrow">›</span></button>'
+    ).join('') + '</div></section>';
+}
+
+function renderHome() {
+  state.view = 'home'; state.selectedCategory = null; state.selectedItem = null;
+  setActiveNav('home'); setTitle('আলোর পথে', 'দোয়া • আমল • কুরআন • হাদিস');
+  const daily = dailyQuranItem();
+  const last = lastReadItem();
+  const categories = state.data.categories.slice(0, 8);
+  appRoot().innerHTML = '<section class="premium-intro"><div class="premium-kicker">ইমান • জ্ঞান • আমল</div><h2>আল্লাহর স্মরণে জীবন হোক সুন্দর</h2><p>কুরআন, যাচাইকৃত হাদিস, মাসনুন দোয়া এবং আলাদা করে চিহ্নিত সাধারণ মুনাজাত—এক জায়গায় পরিচ্ছন্নভাবে।</p></section>' +
+    prayerCard() +
+    latestContentMarkup() +
+    (daily ? '<section class="home-feature" data-open-id="' + esc(daily.id) + '"><div class="feature-head"><b>আজকের কুরআন থেকে</b><span>পড়ুন ›</span></div><div class="feature-body"><div class="feature-ar">' + nl(daily.arabic) + '</div><div class="feature-title">' + esc(daily.title) + '</div>' + (daily.meaning_bn ? '<div class="feature-meaning">' + esc(daily.meaning_bn) + '</div>' : '') + '</div></section>' : '') +
+    (last ? '<section class="continue-card"><div class="continue-icon">▤</div><div class="continue-main"><b>' + esc(last.title) + '</b><span>শেষ পড়া • ' + esc(last.primary_subcategory || last.classification || '') + '</span></div><button class="continue-go" data-open-id="' + esc(last.id) + '">চালিয়ে পড়ুন</button></section>' : '') +
+    '<div class="search-wrap"><label class="search" for="homeSearch"><span>⌕</span><input id="homeSearch" placeholder="দোয়া, আয়াত, হাদিস বা বিষয় খুঁজুন…"></label></div>' +
+    '<div class="home-cats"><div class="section-head"><h3>ক্যাটাগরি</h3><span>' + toBnDigits(state.data.categories.length) + 'টি</span></div><div class="grid">' + categories.map(catCard).join('') + '</div><button class="all-cats-btn" id="allCatsBtn">সব ক্যাটাগরি দেখুন</button></div>';
+  bindHome(); startClock();
+  if (!state.dayWatcher && state.token) startDayWatcher();
+}
+function bindHome() {
+  document.querySelectorAll('[data-cat-id]').forEach(button => button.addEventListener('click', () => openCategory(Number(button.dataset.catId))));
+  document.querySelectorAll('[data-open-id]').forEach(button => button.addEventListener('click', () => openItem(button.dataset.openId)));
+  $('#allCatsBtn').addEventListener('click', () => { pushView(); renderCategories(); });
+  $('#homeSearch').addEventListener('focus', () => {
+    state.search = '';
+    pushView();
+    renderSearchPage();
+    $('#searchInput').focus();
+  });
+}
+function renderCategories() {
+  state.view = 'categories'; setActiveNav('categories'); setTitle('ক্যাটাগরি', 'সব বিষয়');
+  appRoot().innerHTML = '<div class="categories-page"><div class="section-head"><h3>সব ক্যাটাগরি</h3><span>' + toBnDigits(state.data.categories.length) + 'টি</span></div><div class="grid">' + state.data.categories.map(catCard).join('') + '</div></div>';
+  document.querySelectorAll('[data-cat-id]').forEach(button => button.addEventListener('click', () => openCategory(Number(button.dataset.catId))));
+}
+function openCategory(categoryId) {
+  pushView();
+  state.selectedCategory = categoryId;
+  if (Number(categoryId) === NAMES_CATEGORY_ID) {
+    state.view = 'names99';
+    render99Names();
+  } else {
+    state.view = 'category';
+    renderCategory(categoryId, true);
+  }
+}
+function mappedItems(categoryId) {
+  const maps = state.data.map.filter(row => Number(row.category_id) === Number(categoryId))
+    .sort((a, b) => (Number(a.display_order) || 0) - (Number(b.display_order) || 0));
+  const byId = new Map(state.data.content.map(item => [String(item.id), item]));
+  return maps.map(mapRow => {
+    const item = byId.get(String(mapRow.content_id));
+    return item ? Object.assign({}, item, {
+      _display_title: mapRow.display_title || item.title,
+      _subcategory: mapRow.subcategory || item.primary_subcategory
+    }) : null;
+  }).filter(Boolean);
+}
+function renderCategory(categoryId, restoreSavedPosition) {
+  state.view = 'category'; state.selectedCategory = Number(categoryId);
+  setActiveNav('categories');
+  const category = state.data.categories.find(item => Number(item.category_id) === Number(categoryId));
+  const items = mappedItems(categoryId);
+  setTitle(category ? category.category_name : 'ক্যাটাগরি', toBnDigits(items.length) + 'টি কনটেন্ট');
+  appRoot().innerHTML = '<div class="search-wrap"><label class="search" for="catSearch"><span>⌕</span><input id="catSearch" placeholder="এই ক্যাটাগরিতে খুঁজুন…"></label></div><div id="categoryItems">' + itemList(items) + '</div>';
+  $('#catSearch').addEventListener('input', event => {
+    const query = norm(event.target.value);
+    const filtered = query ? items.filter(item => searchableText(item).includes(query)) : items;
+    $('#categoryItems').innerHTML = itemList(filtered);
+    bindItems();
+  });
+  bindItems();
+  if (restoreSavedPosition) {
+    const saved = readJson_('alor_category_positions_v1', {})[String(categoryId)];
+    if (saved && Number(saved.y) > 0) requestAnimationFrame(() => window.scrollTo({ top: Number(saved.y), behavior: 'auto' }));
+  }
+}
+function itemList(items) {
+  if (!items.length) return '<div class="empty">কোনো কনটেন্ট পাওয়া যায়নি।</div>';
+  return '<div class="item-list">' + items.map((item, index) =>
+    '<button class="item" data-item-id="' + esc(item.id) + '"><span class="badge">' + toBnDigits(index + 1) + '</span><span class="item-main"><span class="item-title">' + esc(item._display_title || item.title) + '</span><span class="item-sub">' + esc(item._subcategory || item.primary_subcategory || item.classification) + (item.reference ? ' • ' + esc(item.reference) : '') + '</span></span><span aria-hidden="true">›</span></button>'
+  ).join('') + '</div>';
+}
+function bindItems() {
+  document.querySelectorAll('.item[data-item-id]').forEach(button => button.addEventListener('click', () => openItem(button.dataset.itemId)));
+}
+function rememberCategoryPosition(categoryId, itemId) {
+  if (!categoryId) return;
+  const positions = readJson_('alor_category_positions_v1', {});
+  positions[String(categoryId)] = { y: scrollY_(), itemId: String(itemId || '') };
+  safeStore_('alor_category_positions_v1', JSON.stringify(positions));
+}
+function openItem(itemId) {
+  if (state.view === 'category' && state.selectedCategory) rememberCategoryPosition(state.selectedCategory, itemId);
+  safeStore_('alor_last_read', String(itemId));
+  pushView();
+  state.view = 'detail'; state.selectedItem = String(itemId);
+  renderDetail(state.selectedItem);
+}
+function fieldCard(label, value, className) {
+  if (!value) return '';
+  const warning = String(className || '').split(/\s+/).includes('warning');
+  const classes = String(className || '').split(/\s+/).filter(Boolean).filter(c => c !== 'warning').join(' ');
+  return '<section class="card ' + (warning ? 'warning' : '') + '"><div class="label">' + esc(label) + '</div><div class="' + esc(classes) + '">' + nl(value) + '</div></section>';
+}
+function renderDetail(itemId) {
+  const item = state.data.content.find(row => String(row.id) === String(itemId));
+  if (!item) { appRoot().innerHTML = '<div class="empty">এই কনটেন্টটি পাওয়া যায়নি।</div>'; return; }
+  state.selectedItem = String(itemId);
+  setTitle('কনটেন্ট', item.classification || 'দোয়া ও আমল');
+  const saved = state.bookmarks.has(String(itemId));
+  appRoot().innerHTML = '<div class="detail"><h2 class="detail-title">' + esc(item.title) + '</h2><div class="meta-row">' +
+    (item.classification ? '<span class="meta">' + esc(item.classification) + '</span>' : '') +
+    (item.verification ? '<span class="meta">' + esc(item.verification) + '</span>' : '') +
+    '<button class="bookmark-action ' + (saved ? 'saved' : '') + '" id="bookmarkBtn">' + (saved ? '♥ সংরক্ষিত' : '♡ বুকমার্ক') + '</button></div>' +
+    fieldCard('আরবি — সম্পূর্ণ', item.arabic, 'arabic') +
+    fieldCard('সহজ বাংলা উচ্চারণ', item.pronunciation_bn, 'bn pronunciation-text') +
+    fieldCard('বাংলা অর্থ', item.meaning_bn, 'bn meaning-text') +
+    fieldCard('অর্থ/অনুবাদ উৎস', item.translation_source, 'note') +
+    fieldCard('সংক্ষিপ্ত ব্যাখ্যা', item.explanation, 'note') +
+    fieldCard('ফজিলত / দলিল', item.virtues_evidence, 'note') +
+    fieldCard('Authenticity note', item.authenticity_note, 'note warning') +
+    '<section class="card ref"><div class="label">Reference</div><div class="note">' + nl(item.reference || 'তথ্যসূত্র উল্লেখ করা হয়নি।') + '</div>' +
+    (item.source_url ? '<div class="note" style="margin-top:8px"><a href="' + esc(item.source_url) + '" target="_blank" rel="noopener noreferrer">উৎস খুলুন ↗</a></div>' : '') +
+    (item.last_verified_date ? '<div class="item-sub" style="white-space:normal;margin-top:8px">Last verified: ' + esc(item.last_verified_date) + '</div>' : '') + '</section></div>';
+  $('#bookmarkBtn').addEventListener('click', () => {
+    const id = String(itemId);
+    if (state.bookmarks.has(id)) state.bookmarks.delete(id); else state.bookmarks.add(id);
+    safeStore_('alor_bookmarks', JSON.stringify([...state.bookmarks]));
+    renderDetail(id);
+  });
+}
+
+/* ------------------------- SEARCH ------------------------- */
+function searchableText(item) {
+  return norm([
+    item.title, item.main_category, item.primary_subcategory, item.classification,
+    item.pronunciation_bn, item.meaning_bn, item.reference, item.arabic,
+    item.explanation, item.virtues_evidence, item.authenticity_note, item.related_sources
+  ].join(' '));
+}
+function matchesFilter(item, filter) {
+  const type = norm(item.classification);
+  if (filter === 'all') return true;
+  if (filter === 'Quran') return type.includes('quran');
+  if (filter === 'Hadith') return type.includes('hadith');
+  if (filter === 'Masnun') return type.includes('masnun') || type.includes('sahih');
+  if (filter === 'Munajat') return type.includes('munajat') || type.includes('মুনাজাত');
+  return true;
+}
+function searchMatches() {
+  const query = norm(state.search);
+  if (!query) return [];
+  return state.data.content.filter(item => searchableText(item).includes(query) && matchesFilter(item, state.filter));
+}
+function renderSearchPage() {
+  state.view = 'search'; setActiveNav('search'); setTitle('খুঁজুন', 'দোয়া, আয়াত, হাদিস ও বিষয়');
+  appRoot().innerHTML = '<div class="search-page"><div class="search-wrap"><label class="search" for="searchInput"><span>⌕</span><input id="searchInput" value="' + esc(state.search) + '" placeholder="দোয়া, আয়াত, হাদিস বা বিষয় লিখুন…"></label></div>' +
+    '<div class="tabs" id="searchFilters">' +
+    [['all','সব'],['Quran','কুরআন'],['Hadith','হাদিস'],['Masnun','মাসনুন'],['Munajat','মুনাজাত']].map(pair => '<button class="chip ' + (state.filter === pair[0] ? 'active' : '') + '" data-filter="' + pair[0] + '">' + pair[1] + '</button>').join('') +
+    '</div><div id="searchResults"></div></div>';
+  $('#searchInput').addEventListener('input', event => { state.search = event.target.value; updateSearchResults(); });
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+    state.filter = button.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(node => node.classList.toggle('active', node === button));
+    updateSearchResults();
+  }));
+  updateSearchResults();
+}
+function updateSearchResults() {
+  const target = $('#searchResults');
+  if (!target) return;
+  if (!norm(state.search)) {
+    target.innerHTML = '<div class="search-hint">আরবি, বাংলা উচ্চারণ, অর্থ, শিরোনাম বা Reference দিয়ে খুঁজতে পারবেন।</div>';
+    return;
+  }
+  const matches = searchMatches();
+  target.innerHTML = '<div class="section-head"><h3>সার্চ ফলাফল</h3><span>' + toBnDigits(matches.length) + 'টি</span></div>' + itemList(matches);
+  bindItems();
+}
+
+/* ------------------------- ALLAH 99 NAMES ------------------------- */
+function render99Names() {
+  state.view = 'names99'; setActiveNav('categories'); setTitle('আল্লাহর ৯৯ নাম', 'অর্থ, দলিল ও বিষয়ভিত্তিক অধ্যয়ন');
+  const groups = [...new Set(state.data.names99.map(item => item.theme_group).filter(Boolean))];
+  appRoot().innerHTML = '<div class="tabs" id="nameFilters"><button class="chip active" data-name-group="">সব</button>' +
+    groups.map(group => '<button class="chip" data-name-group="' + esc(group) + '">' + esc(group) + '</button>').join('') +
+    '</div><div id="nameGrid" class="name-grid">' + nameCards(state.data.names99) + '</div>';
+  document.querySelectorAll('[data-name-group]').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('[data-name-group]').forEach(node => node.classList.toggle('active', node === button));
+    const group = button.dataset.nameGroup;
+    const rows = group ? state.data.names99.filter(item => item.theme_group === group) : state.data.names99;
+    $('#nameGrid').innerHTML = nameCards(rows);
+  }));
+}
+function nameCards(items) {
+  if (!items.length) return '<div class="empty">কোনো নাম পাওয়া যায়নি।</div>';
+  return items.map(item => '<article class="name-card"><div class="name-no">' + toBnDigits(String(item.name_no).padStart(2, '0')) + '</div><div class="name-ar">' + esc(item.arabic_name) + '</div><div class="name-bn">' + esc(item.pronunciation_bn) + '</div><div class="name-meaning">' + esc(item.meaning_bn) + '</div>' + (item.reference ? '<div class="item-sub" style="white-space:normal;margin-top:6px">' + esc(item.reference) + '</div>' : '') + '</article>').join('');
+}
+
+/* ------------------------- BOOKMARKS ------------------------- */
+function primaryCategoryForItem(item) {
+  const directId = Number(item.primary_category_id || 0);
+  let category = state.data.categories.find(row => Number(row.category_id) === directId);
+  if (category) return category;
+  const rows = state.data.map.filter(row => String(row.content_id) === String(item.id));
+  const primary = rows.find(row => row.is_primary === true) || rows[0];
+  category = primary ? state.data.categories.find(row => Number(row.category_id) === Number(primary.category_id)) : null;
+  return category || { category_id: 999999, category_name: item.main_category || 'অন্যান্য' };
+}
+function favoriteGroups(items) {
+  const groups = new Map();
+  items.forEach(item => {
+    const category = primaryCategoryForItem(item);
+    const key = String(category.category_id);
+    if (!groups.has(key)) groups.set(key, { category: category, items: [] });
+    groups.get(key).items.push(item);
+  });
+  return [...groups.values()].sort((a, b) => Number(a.category.category_id) - Number(b.category.category_id));
+}
+function favoriteGroupMarkup(items) {
+  const groups = favoriteGroups(items);
+  if (!groups.length) return '<div class="fav-empty">এখনও কোনো বুকমার্ক নেই।<br>পছন্দের দোয়া, আয়াত বা হাদিসে ♡ চাপলে এখানে ক্যাটাগরি অনুযায়ী সাজানো থাকবে।</div>';
+  return '<div class="fav-groups">' + groups.map(group => {
+    const key = String(group.category.category_id);
+    const open = state.favOpenGroup === key;
+    return '<section class="fav-group ' + (open ? 'open' : '') + '" data-fav-group="' + esc(key) + '"><button class="fav-group-head" data-fav-toggle="' + esc(key) + '"><span class="fav-group-icon">' + esc(categoryIcon(group.category)) + '</span><span class="fav-group-title"><b>' + esc(group.category.category_name) + '</b><small>এই ক্যাটাগরিতে সংরক্ষিত</small></span><span class="fav-count">' + toBnDigits(group.items.length) + '</span><span class="fav-chevron">⌄</span></button><div class="fav-group-body">' +
+      group.items.map(item => '<button class="fav-item" data-fav-item="' + esc(item.id) + '"><span class="fav-item-top"><span class="fav-item-title">' + esc(item.title) + '</span><span class="fav-mark">♥</span></span>' +
+        (item.arabic ? '<span class="fav-arabic">' + nl(item.arabic) + '</span>' : '') +
+        (item.pronunciation_bn ? '<span class="fav-pron"><b>উচ্চারণ:</b> ' + esc(item.pronunciation_bn) + '</span>' : '') +
+        '<span class="fav-meta">' + esc(item.primary_subcategory || item.classification || '') + (item.reference ? ' • ' + esc(item.reference) : '') + '</span></button>').join('') +
+      '</div></section>';
+  }).join('') + '</div>';
+}
+function renderBookmarks() {
+  state.view = 'bookmarks'; setActiveNav('bookmarks'); setTitle('বুকমার্ক', 'ক্যাটাগরি অনুযায়ী সংরক্ষিত');
+  const all = state.data.content.filter(item => state.bookmarks.has(String(item.id)));
+  const query = norm(state.bookmarkSearch);
+  const filtered = query ? all.filter(item => searchableText(item).includes(query)) : all;
+  const groupCount = favoriteGroups(all).length;
+  appRoot().innerHTML = '<div class="fav-wrap"><div class="fav-summary"><b>' + toBnDigits(all.length) + 'টি সংরক্ষিত</b><span>' + (groupCount ? toBnDigits(groupCount) + 'টি ক্যাটাগরিতে সাজানো • আইটেমে চাপলে সম্পূর্ণ পড়ুন' : 'পছন্দের আমল এখানে রাখুন') + '</span></div>' +
+    '<label class="fav-search search" for="favSearch"><span>⌕</span><input id="favSearch" value="' + esc(state.bookmarkSearch) + '" placeholder="বুকমার্কে খুঁজুন…"></label>' + favoriteGroupMarkup(filtered) + '</div>';
+  $('#favSearch').addEventListener('input', event => { state.bookmarkSearch = event.target.value; renderBookmarks(); $('#favSearch').focus(); });
+  document.querySelectorAll('[data-fav-toggle]').forEach(button => button.addEventListener('click', () => {
+    const key = button.dataset.favToggle;
+    state.favOpenGroup = state.favOpenGroup === key ? '' : key;
+    document.querySelectorAll('.fav-group').forEach(group => group.classList.toggle('open', group.dataset.favGroup === state.favOpenGroup));
+  }));
+  document.querySelectorAll('[data-fav-item]').forEach(button => button.addEventListener('click', () => openItem(button.dataset.favItem)));
+}
+
+/* ------------------------- SETTINGS ------------------------- */
+function applyTheme() {
+  const mode = localStorage.getItem('themeMode') || 'auto';
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', hour12: false }).format(new Date()));
+  const dark = mode === 'dark' || (mode === 'auto' && (hour >= 18 || hour < 6));
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#08131d' : '#eaf6ff');
+  const quick = $('#themeQuick');
+  if (quick) quick.textContent = dark ? '☀' : '☾';
+}
+function applySavedSettings() {
+  document.documentElement.style.setProperty('--arabic-size', (localStorage.getItem('arabicSize') || '36') + 'px');
+  document.documentElement.style.setProperty('--bn-size', (localStorage.getItem('bnSize') || '16') + 'px');
+  applyTheme();
+}
+function renderSettings() {
+  state.view = 'settings'; setActiveNav('settings'); setTitle('সেটিংস', 'পাঠযোগ্যতা ও অ্যাপ');
+  const arabicSize = Number(localStorage.getItem('arabicSize') || 36);
+  const bengaliSize = Number(localStorage.getItem('bnSize') || 16);
+  const theme = localStorage.getItem('themeMode') || 'auto';
+  const location = state.data && state.data.app ? state.data.app.location : 'Dhaka';
+  appRoot().innerHTML = '<div class="settings">' +
+    '<div class="setting-row"><span>আরবি font size</span><input class="range" id="arSize" type="range" min="28" max="46" value="' + arabicSize + '"></div>' +
+    '<div class="setting-row"><span>বাংলা font size</span><input class="range" id="bnSize" type="range" min="14" max="22" value="' + bengaliSize + '"></div>' +
+    '<div class="setting-stack"><h4>থিম / চোখের আরাম</h4><div class="theme-pills"><button data-theme-mode="light" class="' + (theme === 'light' ? 'active' : '') + '">☀ Light</button><button data-theme-mode="dark" class="' + (theme === 'dark' ? 'active' : '') + '">☾ Night</button><button data-theme-mode="auto" class="' + (theme === 'auto' ? 'active' : '') + '">◐ Auto</button></div></div>' +
+    '<div class="setting-row"><span>আরবি font</span><b>Scheherazade New + Noto Naskh</b></div><div class="setting-row"><span>বাংলা font</span><b>Noto Sans / Noto Serif Bengali</b></div>' +
+    '<div class="setting-stack"><h4>নামাজের সময়</h4><div class="note">' + esc(location) + ' ভিত্তিক গণনাকৃত ওয়াক্ত শুরুর সময়। জামাআতের সময় জানতে স্থানীয় মসজিদের সময় অনুসরণ করুন।</div></div>' +
+    '<div class="setting-row"><span>Account</span><button class="logout-btn" id="logoutBtn">Logout</button></div>' +
+    '<div class="setting-stack"><h4>ডাটাবেস</h4><div class="note">Categories: ' + toBnDigits(state.data.categories.length) + ' • Content: ' + toBnDigits(state.data.content.length) + ' • Mapping: ' + toBnDigits(state.data.map.length) + ' • Allah 99 Names: ' + toBnDigits(state.data.names99.length) + '</div>' +
+    '<button id="refreshDataBtn" type="button" style="width:100%;margin-top:11px;padding:11px;border:0;border-radius:12px;background:var(--accent);color:white;font-weight:700">↻ সর্বশেষ ডাটা লোড করুন</button>' +
+    '<div id="refreshMsg" class="note" style="margin-top:9px" aria-live="polite"></div></div>' +
+    '</div>';
+  $('#arSize').addEventListener('input', event => { document.documentElement.style.setProperty('--arabic-size', event.target.value + 'px'); safeStore_('arabicSize', event.target.value); });
+  $('#bnSize').addEventListener('input', event => { document.documentElement.style.setProperty('--bn-size', event.target.value + 'px'); safeStore_('bnSize', event.target.value); });
+  document.querySelectorAll('[data-theme-mode]').forEach(button => button.addEventListener('click', () => { safeStore_('themeMode', button.dataset.themeMode); applyTheme(); renderSettings(); }));
+  $('#refreshDataBtn').addEventListener('click', () => {
+    const button = $('#refreshDataBtn');
+    const message = $('#refreshMsg');
+    if (!navigator.onLine) {
+      message.textContent = 'আপনি offline আছেন। সংযোগ এলে সর্বশেষ ডাটা আপডেট করুন।';
+      return;
+    }
+    if (!state.token) {
+      showLogin('ইন্টারনেট সংযোগ আছে। সর্বশেষ ডাটা sync করতে আবার লগইন করুন; আগে cache করা আমল মুছে যাবে না।');
+      loadRememberedId();
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'ডাটা আপডেট হচ্ছে…';
+    message.textContent = '';
+
+    gasCall('refreshAppData', [state.token], result => {
+      button.disabled = false;
+      button.textContent = '↻ সর্বশেষ ডাটা লোড করুন';
+      if (!result || !result.ok || !result.data) {
+        message.textContent = 'সার্ভার থেকে ডাটা আপডেট করা যায়নি।';
+        return;
+      }
+      state.data = result.data;
+      safeStore_('alor_data_v34', JSON.stringify(result.data));
+      renderCurrent();
+      const status = $('#refreshMsg');
+      if (status) status.textContent = 'আপডেট সম্পন্ন • Content: ' +
+        toBnDigits(result.counts.content) + ' • Category: ' +
+        toBnDigits(result.counts.categories) + ' • Mapping: ' +
+        toBnDigits(result.counts.mappings);
+    }, error => {
+      button.disabled = false;
+      button.textContent = '↻ সর্বশেষ ডাটা লোড করুন';
+      if (authError(error)) return;
+      message.textContent = 'আপডেট ব্যর্থ: ' + String(error && error.message ? error.message : error);
+    });
+  });
+  $('#logoutBtn').addEventListener('click', doLogout);
+}
+function doLogout() {
+  const token = state.token;
+  localStorage.removeItem('alor_offline_access_v34');
+  localStorage.removeItem('alor_offline_access_v33');
+  showLogin('আপনি নিরাপদে লগআউট করেছেন।');
+  state.history = [];
+  if (token && navigator.onLine) gasCall('logout', [token], () => {}, () => {});
+  loadRememberedId();
+}
+
+/* ------------------------- GLOBAL EVENTS ------------------------- */
+document.querySelectorAll('.navbtn').forEach(button => button.addEventListener('click', () => {
+  if (!state.data) return;
+  const destination = button.dataset.nav;
+  if (state.view === 'bookmarks' && destination !== 'bookmarks') state.favOpenGroup = '';
+  state.history = [];
+  if (destination === 'home') renderHome();
+  else if (destination === 'categories') renderCategories();
+  else if (destination === 'search') { state.search = ''; state.filter = 'all'; renderSearchPage(); }
+  else if (destination === 'bookmarks') { state.bookmarkSearch = ''; renderBookmarks(); }
+  else if (destination === 'settings') renderSettings();
+}));
+$('#backBtn').addEventListener('click', goBack);
+$('#themeQuick').addEventListener('click', () => {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  safeStore_('themeMode', isDark ? 'light' : 'dark');
+  applyTheme();
+});
+
+function start() {
+  registerAlorServiceWorker_();
+  applySavedSettings();
+  state.favOpenGroup = '';
+  state.token = '';
+  loadRememberedId();
+
+  const offlineGrant = readJson_('alor_offline_access_v34', null) || readJson_('alor_offline_access_v33', null);
+  const cached = getCachedData_();
+  if (!navigator.onLine && offlineGrant && offlineGrant.granted === true && cached) {
+    state.data = cached;
+    state.prayer = prayerCacheIsToday(getCachedPrayer_()) ? getCachedPrayer_() : null;
+    state.offline = true;
+    state.view = 'home';
+    state.history = [];
+    showMain();
+    renderHome();
+    return;
+  }
+  showLogin('');
+}
+
+window.addEventListener('offline', () => { state.offline = true; });
+window.addEventListener('online', () => {
+  state.offline = false;
+  // A live authenticated session syncs automatically when connectivity returns.
+  if (state.token) syncOnlineData_();
+  else if (state.data) setTitle('আলোর পথে', 'ইন্টারনেট ফিরেছে • নতুন ডাটা sync করতে সেটিংস থেকে Login করুন');
+});
+start();
+</script>
+</body>
+</html>
