@@ -169,10 +169,10 @@
                 <button class="toggle-pass" id="togglePassBtn" type="button" aria-label="পাসওয়ার্ড দেখান">◉</button>
               </div>
             </div>
-            <div class="login-row"><label class="remember"><input id="rememberMe" type="checkbox" checked><span>ID মনে রাখুন • Password browser-এ Save করুন</span></label></div>
+            <div class="login-row"><label class="remember"><input id="rememberMe" type="checkbox" checked><span>এই ডিভাইসে Login মনে রাখুন • পরেরবার Auto Login</span></label></div>
             <button class="primary-login" id="loginBtn" type="submit">লগইন করুন</button>
             <div class="login-msg" id="loginMsg" role="status" aria-live="polite"></div>
-            <div class="secure-note">নিরাপদ লগইন • ID এই ডিভাইসে মনে থাকবে • Password browser password manager-এ Save করুন</div>
+            <div class="secure-note">এই ডিভাইসে Login মনে রাখলে পরেরবার স্বয়ংক্রিয়ভাবে প্রবেশ হবে। Logout করলে সংরক্ষিত Login মুছে যাবে।</div>
           </form>
         </div>
         <div class="login-footer-dua"><div class="login-rule"></div><div class="ar">رَبِّ زِدْنِي عِلْمًا</div><div class="bn">“হে আমার রব, আমার জ্ঞান বৃদ্ধি করুন” — সূরা ত্ব-হা ২০:১১৪</div></div>
@@ -384,8 +384,9 @@ function loadRememberedId() {
 }
 function authError(error) {
   const message = String(error && error.message ? error.message : error || '');
-  if (message.includes('AUTH_REQUIRED')) {
-    showLogin('Session শেষ হয়েছে। আবার লগইন করুন।');
+  if (/AUTH_REQUIRED|SESSION_EXPIRED/.test(message)) {
+    localStorage.removeItem('alor_auth_session_v34');
+    showLogin('Login session শেষ হয়েছে। আবার একবার লগইন করুন।');
     return true;
   }
   return false;
@@ -408,16 +409,24 @@ $('#loginForm').addEventListener('submit', event => {
   button.textContent = 'যাচাই হচ্ছে…';
   message.textContent = '';
 
-  gasCall('login', [userId, password], result => {
+  gasCall('login', [userId, password, rememberId], result => {
     button.disabled = false;
     button.textContent = 'লগইন করুন';
     if (!result || !result.ok) {
       message.textContent = result && result.message ? result.message : 'লগইন করা যায়নি।';
       return;
     }
-    if (rememberId) safeStore_('alor_login_saved', JSON.stringify({ id: userId, remember: true }));
-    else localStorage.removeItem('alor_login_saved');
-    // Password is deliberately not saved by this app; Chrome/Edge password manager can save it.
+    if (rememberId) {
+      safeStore_('alor_login_saved', JSON.stringify({ id: userId, remember: true }));
+      safeStore_('alor_auth_session_v34', JSON.stringify({
+        token: result.token,
+        savedAt: Date.now()
+      }));
+    } else {
+      localStorage.removeItem('alor_login_saved');
+      localStorage.removeItem('alor_auth_session_v34');
+    }
+    // Store the session token, not the account password.
     safeStore_('alor_offline_access_v34', JSON.stringify({ granted: true }));
     state.token = result.token;
     state.offline = false;
@@ -1025,6 +1034,7 @@ function doLogout() {
   const token = state.token;
   localStorage.removeItem('alor_offline_access_v34');
   localStorage.removeItem('alor_offline_access_v33');
+  localStorage.removeItem('alor_auth_session_v34');
   showLogin('আপনি নিরাপদে লগআউট করেছেন।');
   state.history = [];
   if (token && navigator.onLine) gasCall('logout', [token], () => {}, () => {});
@@ -1069,6 +1079,16 @@ function start() {
     renderHome();
     return;
   }
+
+  // Restore the saved device session so the user does not need to enter
+  // the ID and password again after closing and reopening the app.
+  const savedSession = readJson_('alor_auth_session_v34', null);
+  if (navigator.onLine && savedSession && savedSession.token) {
+    state.token = String(savedSession.token);
+    loadInitial();
+    return;
+  }
+
   showLogin('');
 }
 
