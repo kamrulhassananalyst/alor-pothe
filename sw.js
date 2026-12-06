@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'alor-pothe-pwa-';
-const SHELL_CACHE = CACHE_PREFIX + 'v34-shell';
+const SHELL_CACHE = CACHE_PREFIX + 'v34-offline-shell-1';
 const FONT_CACHE = CACHE_PREFIX + 'fonts';
 const APP_SHELL = [
   './',
@@ -35,17 +35,26 @@ self.addEventListener('activate', event => {
 
 async function networkFirstNavigation(request) {
   const cache = await caches.open(SHELL_CACHE);
+  const cachedPage =
+    (await cache.match(request)) ||
+    (await cache.match(new URL('./index.html', self.registration.scope).href)) ||
+    (await cache.match(new URL('./', self.registration.scope).href));
+
+  // Avoid keeping the launch screen waiting on a network request when offline
+  // or when the mobile connection is stalled.
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 4000);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { signal: controller.signal });
     if (response && response.ok) {
       cache.put(request, response.clone()).catch(() => {});
       return response;
     }
     throw new Error('Navigation network response was not OK');
   } catch (error) {
-    return (await cache.match(request)) ||
-      (await cache.match(new URL('./index.html', self.registration.scope).href)) ||
-      (await cache.match(new URL('./', self.registration.scope).href));
+    return cachedPage || Response.error();
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
